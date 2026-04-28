@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+  <!-- Arkaplan -->
+  <rect width="192" height="192" rx="32" fill="#0f1a0f"/>
+  <!-- Dış halka -->
+  <circle cx="96" cy="88" r="68" fill="none" stroke="#2d5016" stroke-width="4"/>
+  <!-- Yıldız -->
+  <polygon points="96,30 108,70 150,70 117,94 129,134 96,110 63,134 75,94 42,70 84,70"
+           fill="#D4AF37"/>
+  <!-- Çapraz kılıç-asa -->
+  <line x1="72" y1="114" x2="120" y2="66" stroke="#D4AF37" stroke-width="4" stroke-linecap="round"/>
+  <line x1="120" y1="114" x2="72" y2="66" stroke="#D4AF37" stroke-width="4" stroke-linecap="round"/>
+  <!-- Alt yazı -->
+  <rect x="20" y="148" width="152" height="28" rx="6" fill="#1a3020"/>
+  <text x="96" y="168" text-anchor="middle" font-family="monospace" font-size="16"
+        font-weight="bold" fill="#D4AF37" letter-spacing="3">KOMUTAN</text>
+</svg>
