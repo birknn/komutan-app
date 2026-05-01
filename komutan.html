@@ -163,6 +163,39 @@
             <div id="rankList" class="space-y-2"></div>
         </div>
 
+        <!-- ARKADAŞLAR -->
+        <div id="sosyalScreen" class="screen p-4">
+            <h2 class="military-font text-lg text-yellow-400 mb-4 text-center">👥 ARKADAŞLAR</h2>
+            <div id="fbConnecting" class="combat-card rounded-xl p-6 text-center mb-4">
+                <p class="text-3xl mb-2">🔌</p>
+                <p class="text-gray-400 text-sm">Firebase bağlanıyor...</p>
+            </div>
+            <div id="sosyalProfile" class="hidden">
+                <div class="combat-card rounded-xl p-4 mb-4 border border-green-700 border-opacity-40">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="ri flex-shrink-0" id="sosyalRankIcon" style="width:44px;height:62px"></div>
+                        <div class="flex-1">
+                            <p id="sosyalDisplayName" class="font-bold text-white text-base"></p>
+                            <p id="sosyalUsername" class="text-gray-500 text-xs"></p>
+                            <p id="sosyalRankName" class="text-yellow-400 text-xs font-bold mt-0.5"></p>
+                        </div>
+                        <div class="text-center">
+                            <p id="sosyalStreak" class="text-orange-400 text-2xl font-black military-font leading-none"></p>
+                            <p class="text-gray-500 text-xs">seri 🔥</p>
+                        </div>
+                    </div>
+                    <button onclick="syncToFirebase(true)" class="w-full py-2 text-xs text-green-400 border border-green-800 rounded-lg font-bold hover:bg-green-900 hover:bg-opacity-20 transition-all">
+                        🔄 Profili Güncelle
+                    </button>
+                </div>
+                <button onclick="addFriendPrompt()" class="w-full py-3 combat-card rounded-xl mb-4 text-yellow-400 font-bold text-sm border border-gray-700 hover:border-yellow-700 transition-all">
+                    ➕ Arkadaş Ekle (kullanıcı adı ile)
+                </button>
+                <p class="text-gray-600 text-xs font-bold mb-3 tracking-widest">ARKADAŞLAR</p>
+                <div id="friendsList" class="space-y-3"></div>
+            </div>
+        </div>
+
         <!-- AYARLAR -->
         <div id="settingsScreen" class="screen p-4">
             <h2 class="military-font text-lg text-yellow-400 mb-4 text-center">⚙️ AYARLAR</h2>
@@ -256,6 +289,40 @@
         </div>
     </div>
 
+</div>
+
+<!-- USERNAME MODAL -->
+<div id="usernameModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background:rgba(0,0,0,0.85)">
+    <div class="combat-card rounded-2xl p-6 w-full max-w-sm border border-yellow-700 border-opacity-40">
+        <h2 class="military-font text-yellow-400 text-center text-lg mb-1">🪖 HOŞ GELDİN, ASKER</h2>
+        <p class="text-gray-400 text-xs text-center mb-5">Kullanıcı adın ve görünen adın belirle.</p>
+
+        <div class="space-y-3 mb-4">
+            <div>
+                <label class="text-gray-500 text-xs font-bold tracking-widest block mb-1">GÖRÜNEN AD</label>
+                <input id="modalDisplayName" type="text" maxlength="24"
+                    placeholder="örn. Teğmen Yılmaz"
+                    class="w-full bg-gray-900 border border-gray-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-yellow-600"
+                    style="font-family:inherit"/>
+            </div>
+            <div>
+                <label class="text-gray-500 text-xs font-bold tracking-widest block mb-1">KULLANICI ADI <span class="text-gray-600 font-normal">(benzersiz)</span></label>
+                <input id="modalUsername" type="text" maxlength="15"
+                    placeholder="örn. tegmen_yilmaz"
+                    class="w-full bg-gray-900 border border-gray-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-yellow-600"
+                    style="font-family:inherit"
+                    oninput="this.value=this.value.toLowerCase().replace(/[^a-z0-9_]/g,'')"/>
+                <p class="text-gray-600 text-xs mt-1">3-15 karakter, harf/rakam/_ kullanılabilir.</p>
+            </div>
+        </div>
+
+        <p id="usernameError" class="hidden text-red-400 text-xs mb-3 text-center"></p>
+
+        <button id="setupBtn" onclick="setupProfile()" class="w-full py-3 rounded-xl font-black text-sm military-font"
+            style="background:linear-gradient(135deg,#D4AF37,#8B6914);color:#0a0a0a">
+            GÖREVE BAŞLA ⚔️
+        </button>
+    </div>
 </div>
 
 <script>
