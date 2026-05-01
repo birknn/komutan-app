@@ -1,5 +1,5 @@
 // KOMUTAN Service Worker — offline destek
-const CACHE = 'komutan-v1';
+const CACHE = 'komutan-v2';
 const CORE = [
     './komutan.html',
     './manifest.json',
